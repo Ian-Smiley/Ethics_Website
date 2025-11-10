@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Ethics of Data Privacy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      color: #333333;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+ 
+    body.dark-mode {
+      background-color: #121212;
+      color: #ffffff; 
+    }
+    body.dark-mode header {
+      background: linear-gradient(135deg, #1e3a8a, #6d28d9);
+    }
+    body.dark-mode nav {
+      background-color: #1f2937;
+      color: #ffffff; 
+    }
+    body.dark-mode nav ul li a {
+      color: #ffffff; 
+    }
+    body.dark-mode nav ul li a:hover {
+      background-color: #374151;
+    }
+    body.dark-mode .content-area {
+      background-color: #1f2937;
+      color: #374151;
+    }
+    body.dark-mode footer {
+      background-color: #2d3748;
+      color: #ffffff;
+    }
+    body.dark-mode .page {
+       background-color: #1f2937;
+       color: #ffffff; 
+    }   
+
+    body.dark-mode blockquote {
+       background-color: #1f2937;
+       color: #ffffff;
+       border-left-color: #3B82F6;
+    }
+    
+    body.dark-mode h1, 
+    body.dark-mode h2, 
+    body.dark-mode h3, 
+    body.dark-mode p, 
+    body.dark-mode li {
+      color: #ffffff; 
+}
+
+    header {
+      background: linear-gradient(135deg, #3B82F6, #6D28D9);
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: bold;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .main-container { display: flex; flex: 1; }
+    nav {
+      width: 240px;
+      background: #ffffff;
+      padding: 30px 20px;
+      border-right: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    nav ul { list-style: none; }
+    nav ul li { margin-bottom: 20px; }
+    nav ul li a {
+      color: #4B5563;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 8px;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+    }
+    nav ul li a:hover {
+      background-color: #E0F2FE;
+      transform: translateX(5px);
+    }
+    .active-link {
+      background-color: #E0F2FE;
+      font-weight: 600;
+      color: #1E40AF !important;
+    }
+    .icon { margin-right: 10px; width: 20px; height: 20px; }
+    .content-area {
+      flex: 1;
+      padding: 50px;
+      background-color: #fefefe;
+    }
+    .page {
+      display: none;
+      opacity: 0;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: opacity 0.4s ease;
+    }
+    .page.active {
+      display: block;
+      opacity: 1;
+    }
+    h1, h2, h3 { margin-bottom: 15px; color: #1E293B; }
+    p, li {
+      margin-bottom: 12px;
+      line-height: 1.7;
+      color: #444;
+    }
+    ul { margin-left: 25px; }
+    footer {
+      background-color: #1E40AF;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      font-size: 14px;
+      margin-top: auto;
+    }
+    #quiz-result { margin-top: 20px; display: none; }
+    #quiz-form p {
+      font-weight: 500;
+      margin-top: 20px;
+    }
+    #quiz-form input[type="radio"] {
+      margin-right: 8px;
+    }
+    #quiz-form label {
+      display: block;
+      margin-bottom: 10px;
+      padding-left: 5px;
+    }
+    #quiz-form button, #quiz-result button {
+      margin-top: 20px;
+      background-color: #3B82F6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #quiz-form button:hover, #quiz-result button:hover {
+      background-color: #2563EB;
+    }
+    @media (max-width: 768px) {
+      .main-container { flex-direction: column; }
+      nav {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .content-area { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div id="splash-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1e3a8a, #1f2937); color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; text-align: center;">
+  <i data-lucide="shield-check" style="width: 64px; height: 64px; color: #ffffff; margin-bottom: 20px;"></i>
+  <h1 style="font-size: 48px; font-weight: 600; margin-bottom: 20px; color: #ffffff; ">The Ethics of Data Privacy</h1>
+  <p style="font-size: 20px; font-weight: 400; margin-bottom: 40px; max-width: 600px; color: #ffffff;">Explore Minnesota's 2025 Consumer Data Privacy Laws</p>
+  <button onclick="enterSite()" style="background-color: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 18px; padding: 12px 30px; border: 1px solid #ffffff; border-radius: 8px; cursor: pointer; transition: background 0.8s, color 0.3s;">
+    Enter
+  </button>
+</div>
+
+<div class="main-container">
+  <nav>
+    <ul>
+      <li><a id="home-link" class="active-link" onclick="showPage('home')"><i data-lucide="home" class="icon"></i> Home</a></li>
+      <li><a id="page1-link" onclick="showPage('page1')"><i data-lucide="file-text" class="icon"></i> About the Laws</a></li>
+      <li><a id="page2-link" onclick="showPage('page2')"><i data-lucide="shield" class="icon"></i> Collection and Usage</a></li>
+      <li><a id="page3-link" onclick="showPage('page3')"><i data-lucide="user-check" class="icon"></i> Consumer Rights</a></li>
+      <li><a id="quiz-link" onclick="showPage('quiz')"><i data-lucide="help-circle" class="icon"></i> Quiz</a></li>
+      <li><a id="Credits" onclick="showPage('page4')"><i data-lucide="copyright" class="icon"></i> Credits</a></li>
+    </ul>
+
+    <button onclick="toggleDarkMode()" style="position: absolute; bottom: 30px; left: 20px; background: #3B82F6; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">
+      Toggle Dark Mode
+    </button>
+  </nav>
+
+ <div class="content-area">
+    <div id="intro-content" style="margin-bottom: 40px;">
+      <h1>Data Privacy in the Digital Age</h1>
+      <p>Understanding the Consumer Data Privacy Laws of 2025 in Minnesota.</p>
+    </div>
+
+      <div id="home" class="page active">
+
+        <p>This resource examines the Consumer Data Privacy Laws of 2025 in Minnesota.</p>
+        <p>Use the navigation links on the left to explore different topics related to data privacy ethics.</p>
+        <h2>Our goal is to give an easy to understand and accessible way to learn about the changes which are soon to be enacted.</h2>
+        <div style="margin-top: 40px;">
+          <h3>Key Privacy Concerns</h3>
+          <ul>
+            <li>Consent and transparency in data collection</li>
+            <li>The rights of the consumer</li>
+            <li>Data minimization principles</li>
+            <li>Privacy by design approaches</li>
+          </ul>
+        </div>
+	<h3> Key term to know </h3>
+	<ul>
+	<li> Controller refers to a company or legal entity that deals with personal data </li>
+	</ul>
+
+      </div>
+      <div id="page1" class="page">
+        <h2>About the Law</h2>
+        <div style="margin-top: 20px;">
+          <h3>This section introduces the legal foundation and scope of the data privacy law.</h3>
+          <p>The law will come into effect on July 31, 2025.</p>
+          <p>Consumers should have updated and clear rights regarding their personal information.</p>
+          <h2 style="margin-top: 20px;">Range of Effects</h2>
+          <p>The collection of personal data can only be used for relevant and necessary purposes which must be disclosed to the consumer.</p>
+          <p style="margin-top: 30px;">Any contract or agreement that waives or limits the rights of the consumer is void and unenforceable.</p>
+          <p style="margin-top: 30px;">Any small business that either conducts business in Minnesota or produces products/ services targeted at Minnesota residents are prohibited from selling sensitive data without consent.</p>
+	<p> Penalties for any violations of the laws in this act can result in a fine of up to $7,500. </p>
+          <blockquote style=" padding:15px; border-left:4px solid #2f80ed; margin-top:30px; border-radius:6px;">
+
+            TLDR: The Minnesota Consumer Data Privacy Law is effective from July 31, 2025. This law means that personal data can only be collected with consent, and you cannot enforce agreements that try to limit consumer rights.
+          </blockquote>
+        </div>
+      </div>
+      <div id="page2" class="page">
+        <h2>Data Collection and Usage</h2>
+        <p style="margin-top: 30px;">This section focuses on how data is collected, used, and the restrictions around it.</p>
+        <h3 style="margin-top: 20px;">Global Privacy Standards</h3>
+        <p style="margin-top: 30px;">Unless already stated, sensitive data cannot be processed without the consumer's consent.</p>
+        <p style="margin-top: 30px;">A controller may not process personal data of a consumer for targeted advertising when the known age is between 13 and 16 without consent.</p>
+        <p style="margin-top: 30px;">Personal data that is no longer relevant and needed may not be maintained unless required by law.</p>
+        <p style="margin-top: 30px;">Collected data must be reasonably protected to maintain security and confidentiality.</p>
+	<p> A consumer must be allowed to revoke consent at any time, in a manner they can easily maneuver in. </p>
+        <blockquote style="padding:15px; border-left:4px solid #2f80ed; margin-top:30px; border-radius:6px;">
+          TLDR: Data should be used only for its intended purpose, with protection and limits based on consent and age.
+        </blockquote>
+      </div>
+      <div id="page3" class="page">
+        <h2>Consumer Rights and Transparency</h2>
+        <p style="margin-top: 30px;">This section covers the rights consumers have and how they're informed.</p>
+        <ul style="margin-top: 30px;">
+          <li>Controllers must provide a clear and accessible privacy notice including:</li>
+          <ul>
+            <li>Categories of personal data</li>
+            <li>Purpose of data processing</li>
+            <li>Explanation of rights and how to exercise them</li>
+            <li>Categories of data sold or shared with third parties</li>
+            <li>Who the data is shared or sold to</li>
+            <li>Controller contact information</li>
+            <li>Data retention policies</li>
+          </ul>
+          <li>Consumers can opt out of targeted ads and sales to third parties.</li>
+          <li>Privacy notices must be available in all languages the product/service is offered in.</li>
+	<li> Consumers have the right to delete personal data about them. </li>
+	<li> Consumers can be informed about the reason profiling resulted in a specific outcome. </li>
+        </ul>
+        <blockquote style="padding:15px; border-left:4px solid #2f80ed; margin-top:30px; border-radius:6px;">
+          TLDR: You have rights to know, control, and limit how your data is used—and companies must tell you clearly.
+        </blockquote>
+      </div>
+            <div id="page4" class="page">
+        <h2>Credits</h2>
+        <div style="margin-top: 20px;">
+          <h3>This site was created by Ian Smiley and Jimmy Leung</h3>
+          <p>Icons used are from the Lucide library.</p>
+          <p>The laws can be found on the official Minnesota government website</p>
+
+        </div>
+      </div>
+    <div id="quiz" class="page">
+      <h3>Quick Quiz: Test Your Knowledge!</h3>
+      <form id="quiz-form">
+        <p>1. When will the Minnesota Consumer Data Privacy Laws take effect?</p>
+        <label><input type="radio" name="q1" value="2024"> 2024</label>
+        <label><input type="radio" name="q1" value="2025"> 2025</label>
+        <label><input type="radio" name="q1" value="2026"> 2026</label>
+
+        <p>2. What is one of the core principles of the law?</p>
+        <label><input type="radio" name="q2" value="data-minimization"> Data minimization</label>
+        <label><input type="radio" name="q2" value="data-scraping"> Data scraping</label>
+        <label><input type="radio" name="q2" value="ad-targeting"> Ad targeting</label>
+
+        <p>3. What data cannot be processed without consent?</p>
+        <label><input type="radio" name="q3" value="sensitive-data"> Sensitive data</label>
+        <label><input type="radio" name="q3" value="personal-data"> Personal data</label>
+        <label><input type="radio" name="q3" value="non-sensitive"> Non-sensitive data</label>
+
+        <p>4. What is required for data retention under the law?</p>
+        <label><input type="radio" name="q4" value="relevant-data"> Only relevant data</label>
+        <label><input type="radio" name="q4" value="irrelevant-data"> Any data</label>
+        <label><input type="radio" name="q4" value="user-data"> Only user consented data</label>
+
+        <p>5. Who can process data for targeted advertising without consumer consent?</p>
+        <label><input type="radio" name="q5" value="companies-older"> Companies for consumers older than 18</label>
+        <label><input type="radio" name="q5" value="data-providers"> Data providers</label>
+        <label><input type="radio" name="q5" value="no-one"> No one</label>
+
+        <p>6. What happens if a company sells sensitive data without consent?</p>
+        <label><input type="radio" name="q6" value="legal-action"> Legal action can be taken</label>
+        <label><input type="radio" name="q6" value="no-punishment"> No legal consequence</label>
+        <label><input type="radio" name="q6" value="user-action"> Users can sue</label>
+
+        <p>7. What is an important factor in the law's data minimization principle?</p>
+        <label><input type="radio" name="q7" value="data-collection-limits"> Data collection should be limited</label>
+        <label><input type="radio" name="q7" value="data-scraping-allowed"> Data scraping is allowed</label>
+        <label><input type="radio" name="q7" value="data-sale"> Data sale is encouraged</label>
+
+        <p>8. What should privacy notices include?</p>
+        <label><input type="radio" name="q8" value="contact-info"> Contact info of the controller</label>
+        <label><input type="radio" name="q8" value="company-info"> Only company name</label>
+        <label><input type="radio" name="q8" value="simple-notice"> A simple notice with no detail</label>
+
+        <button type="button" onclick="checkAnswers()">Check Answer</button>
+      </form>
+
+      <div id="quiz-result">
+        <h3>Your Score: <span id="quiz-score">0/8</span></h3>
+        <div id="quiz-explanation"></div>
+        <button onclick="restartQuiz()">Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 Data Privacy Resource</footer>
+
+<script>
+  lucide.createIcons();
+
+  // Show pages
+  function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => {
+      page.classList.remove('active');
+      page.style.opacity = 0;
+    });
+    const selectedPage = document.getElementById(pageId);
+    if (selectedPage) {
+      selectedPage.classList.add('active');
+      setTimeout(() => selectedPage.style.opacity = 1, 10);
+    }
+    const links = document.querySelectorAll('nav a');
+    links.forEach(link => link.classList.remove('active-link'));
+    document.getElementById(pageId + '-link').classList.add('active-link');
+
+    const introContent = document.getElementById('intro-content');
+    introContent.style.display = (pageId === 'home') ? 'block' : 'none';
+
+    if (pageId === 'quiz') {
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-form').style.display = 'block';
+    }
+  }
+
+  function enterSite() {
+    const splash = document.getElementById('splash-screen');
+    splash.style.transition = 'opacity 1s ease-out'; 
+    splash.style.opacity = 0;
+
+    setTimeout(() => {
+      splash.style.display = 'none'; 
+      showPage('home');
+    }, 1000); 
+  }
+    function checkAnswers() {
+      const questions = [
+        { q: 'q1', correctAnswer: '2025', explanation: 'The law takes effect in 2025.' },
+        { q: 'q2', correctAnswer: 'data-minimization', explanation: 'Data minimization limits the amount of data collected.' },
+        { q: 'q3', correctAnswer: 'sensitive-data', explanation: 'Sensitive data requires explicit consent.' },
+        { q: 'q4', correctAnswer: 'relevant-data', explanation: 'Only relevant data should be retained under the law.' },
+        { q: 'q5', correctAnswer: 'no-one', explanation: 'No one can process data for targeted ads without consent.' },
+        { q: 'q6', correctAnswer: 'legal-action', explanation: 'Selling sensitive data without consent can result in legal action.' },
+        { q: 'q7', correctAnswer: 'data-collection-limits', explanation: 'Data collection should be limited to the minimum required.' },
+        { q: 'q8', correctAnswer: 'contact-info', explanation: 'Privacy notices must include the controller\'s contact info.' },
+      ];
+
+      let score = 0;
+      let wrongAnswers = '';
+      let explanationText = '';
+
+      questions.forEach((question, index) => {
+        const answer = document.querySelector(`input[name="${question.q}"]:checked`)?.value;
+        if (answer === question.correctAnswer) {
+          score++;
+        } else {
+          wrongAnswers += `<p><strong>Question ${index + 1}:</strong> Incorrect. Correct answer: ${question.correctAnswer}. ${question.explanation}</p>`;
+        }
+      });
+
+      document.getElementById('quiz-score').textContent = `${score}/8`;
+      document.getElementById('quiz-explanation').innerHTML = wrongAnswers;
+      document.getElementById('quiz-form').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+    }
+
+    function restartQuiz() {
+      document.getElementById('quiz-form').reset();
+      document.getElementById('quiz-form').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-explanation').innerHTML = '';
+    }
+
+
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+  }
+</script>
+</body>
+</html>
